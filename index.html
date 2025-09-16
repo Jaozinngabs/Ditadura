@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ditadura Militar no Brasil (1964-1985)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;700&family=Roboto:wght@300;400;700&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Variáveis e Reset */
+        :root {
+            --cor-preto: #1a1a1a;
+            --cor-cinza: #333333;
+            --cor-cinza-claro: #666666;
+            --cor-vermelho: #8B0000;
+            --cor-vermelho-claro: #A52A2A;
+            --cor-branco: #F5F5F5;
+            --sombra: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', 'Open Sans', sans-serif;
+            background-color: var(--cor-branco);
+            color: var(--cor-preto);
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Montserrat', 'Bebas Neue', sans-serif;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        section {
+            padding: 60px 0;
+        }
+        
+        /* Header e Navegação */
+        header {
+            background-color: var(--cor-preto);
+            color: var(--cor-branco);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--sombra);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 28px;
+            color: var(--cor-branco);
+        }
+        
+        .logo span {
+            color: var(--cor-vermelho);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            align-items: center;
+        }
+        
+        .nav-links li {
+            margin-left: 25px;
+        }
+        
+        .nav-links a {
+            color: var(--cor-branco);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--cor-vermelho);
+        }
+        
+        .search-container {
+            position: relative;
+            margin-left: 20px;
+        }
+        
+        .search-input {
+            padding: 8px 15px;
+            padding-right: 35px;
+            border-radius: 20px;
+            border: none;
+            background-color: var(--cor-cinza);
+            color: var(--cor-branco);
+            width: 200px;
+            transition: width 0.3s, background-color 0.3s;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            background-color: var(--cor-cinza-claro);
+            width: 250px;
+        }
+        
+        .search-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--cor-branco);
+            cursor: pointer;
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 24px;
+        }
+        
+        /* Página Inicial */
+        #home {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://placehold.co/1200x800/333333/FFFFFF/png?text=Ditadura+Militar+1964-1985') no-repeat center center/cover;
+            height: 100vh;
+            color: var(--cor-branco);
+            display: flex;
+            align-items: center;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--cor-vermelho);
+            color: var(--cor-branco);
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: var(--cor-vermelho-claro);
+        }
+        
+        /* Linha do Tempo Aumentada Verticalmente */
+        .timeline-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .timeline-scroll-container {
+            overflow-x: auto;
+            padding: 40px 0;
+            margin: 0 -20px;
+        }
+        
+        .timeline {
+            display: flex;
+            min-width: 1000px;
+            position: relative;
+            padding: 80px 0; /* Aumentado o padding vertical */
+            height: 600px; /* Altura aumentada */
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            height: 6px; /* Linha mais grossa */
+            background-color: var(--cor-cinza);
+            top: 50%;
+            left: 0;
+            right: 0;
+            transform: translateY(-50%);
+        }
+        
+        .timeline-item {
+            flex: 1;
+            position: relative;
+            padding: 0 15px;
+            min-width: 200px;
+            height: 100%; /* Ocupa toda a altura disponível */
+        }
+        
+        .timeline-point {
+            width: 24px; /* Pontos maiores */
+            height: 24px;
+            background-color: var(--cor-branco);
+            border: 4px solid var(--cor-vermelho);
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .timeline-point:hover {
+            transform: translate(-50%, -50%) scale(1.3);
+            background-color: var(--cor-vermelho);
+        }
+        
+        .timeline-content {
+            position: absolute;
+            width: 250px; /* Largura aumentada */
+            background-color: var(--cor-branco);
+            border-radius: 8px;
+            box-shadow: var(--sombra);
+            padding: 20px; /* Mais espaço interno */
+            top: calc(50% + 40px); /* Posicionamento mais abaixo */
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+        
+        .timeline-item.active .timeline-content {
+            opacity: 1;
+            visibility: visible;
+            top: calc(50% + 60px); /* Aparece mais abaixo */
+        }
+        
+        .timeline-year {
+            position: absolute;
+            top: calc(50% - 60px); /* Posicionado mais acima */
+            left: 50%;
+            transform: translateX(-50%);
+            font-weight: bold;
+            color: var(--cor-cinza);
+            background-color: var(--cor-branco);
+            padding: 8px 15px;
+            border-radius: 4px;
+            box-shadow: var(--sombra);
+            font-size: 1.2rem;
+        }
+        
+        .timeline-img {
+            width: 100%;
+            height: 150px; /* Altura fixa para as imagens */
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+        
+        .timeline-content h3 {
+            color: var(--cor-vermelho);
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .timeline-content p {
+            color: var(--cor-cinza-claro);
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+        
+        .timeline-content .btn {
+            display: inline-block;
+            background-color: var(--cor-vermelho);
+            color: var(--cor-branco);
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            transition: background-color 0.3s;
+        }
+        
+        .timeline-content .btn:hover {
+            background-color: var(--cor-vermelho-claro);
+        }
+        
+        /* Indicador de scroll */
+        .scroll-indicator {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--cor-cinza-claro);
+            font-style: italic;
+        }
+        
+        /* Responsividade */
+        @media screen and (max-width: 992px) {
+            .timeline::before {
+                top: 80px;
+            }
+            
+            .timeline-point {
+                top: 80px;
+            }
+            
+            .timeline-year {
+                top: 20px;
+            }
+            
+            .timeline-content {
+                top: 120px;
+            }
+            
+            .timeline-item.active .timeline-content {
+                top: 140px;
+            }
+            
+            .timeline {
+                height: 700px; /* Altura ainda maior em mobile */
+            }
+        }
+        
+        @media screen and (max-width: 768px) {
+            .timeline {
+                height: 800px; /* Ajuste para telas menores */
+                padding: 100px 0;
+            }
+            
+            .timeline-content {
+                width: 200px;
+            }
+        }
+        
+        /* Personagens */
+        .personagens-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .personagem-card {
+            background-color: var(--cor-branco);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--sombra);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+        
+        .personagem-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .personagem-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+        
+        .personagem-info {
+            padding: 20px;
+        }
+        
+        .personagem-info h3 {
+            color: var(--cor-vermelho);
+            margin-bottom: 10px;
+        }
+        
+        .personagem-info p {
+            color: var(--cor-cinza-claro);
+            margin-bottom: 15px;
+        }
+        
+        /* Recursos Extras */
+        .recursos-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .tab-btn {
+            padding: 10px 20px;
+            background-color: var(--cor-cinza);
+            color: var(--cor-branco);
+            border: none;
+            cursor: pointer;
+            margin: 0 5px;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .tab-btn.active {
+            background-color: var(--cor-vermelho);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .galeria-item {
+            height: 200px;
+            overflow: hidden;
+            border-radius: 8px;
+            position: relative;
+        }
+        
+        .galeria-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .galeria-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .video-item {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+        }
+        
+        .video-item iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+        }
+        
+        /* Contato e Créditos */
+        #contato {
+            background-color: var(--cor-preto);
+            color: var(--cor-branco);
+        }
+        
+        .creditos-lista {
+            margin-top: 30px;
+        }
+        
+        .creditos-lista li {
+            margin-bottom: 10px;
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            overflow: auto;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background-color: var(--cor-branco);
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 8px;
+            width: 80%;
+            max-width: 800px;
+            position: relative;
+            animation: modalFade 0.5s;
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--cor-cinza);
+        }
+        
+        @keyframes modalFade {
+            from {opacity: 0; transform: translateY(-50px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+        
+        /* Resultados da Pesquisa */
+        .search-results {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: 300px;
+            background-color: var(--cor-branco);
+            border-radius: 8px;
+            box-shadow: var(--sombra);
+            margin-top: 10px;
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+        
+        .search-results.active {
+            display: block;
+        }
+        
+        .search-result-item {
+            padding: 10px 15px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .search-result-item:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .search-result-item h4 {
+            color: var(--cor-vermelho);
+            margin-bottom: 5px;
+        }
+        
+        .search-result-item p {
+            color: var(--cor-cinza-claro);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsividade */
+        @media screen and (max-width: 992px) {
+            .timeline::before {
+                top: 40px;
+            }
+            
+            .timeline-point {
+                top: 40px;
+            }
+            
+            .timeline-year {
+                top: 0;
+            }
+            
+            .timeline-content {
+                top: 70px;
+            }
+            
+            .timeline-item.active .timeline-content {
+                top: 80px;
+            }
+        }
+        
+        @media screen and (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background-color: var(--cor-preto);
+                padding: 20px;
+                box-shadow: var(--sombra);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .search-container {
+                margin: 10px 0;
+                width: 100%;
+            }
+            
+            .search-input {
+                width: 100%;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .search-results {
+                width: 100%;
+                right: auto;
+                left: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header e Navegação -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Ditadura <span>Militar</span></div>
+                <ul class="nav-links">
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#timeline">Linha do Tempo</a></li>
+                    <li><a href="#personagens">Personagens</a></li>
+                    <li><a href="#recursos">Recursos</a></li>
+                    <li><a href="#contato">Contato</a></li>
+                    <li>
+                        <div class="search-container">
+                            <input type="text" class="search-input" placeholder="Pesquisar...">
+                            <button class="search-btn"><i class="fas fa-search"></i></button>
+                            <div class="search-results">
+                                <!-- Resultados da pesquisa serão inseridos aqui via JavaScript -->
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Página Inicial -->
+    <section id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Ditadura Militar no Brasil (1964-1985)</h1>
+                <p>Um período marcante da história brasileira caracterizado pela supressão de liberdades civis, censura e repressão política.</p>
+                <a href="#timeline" class="btn">Explorar Linha do Tempo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Linha do Tempo Melhorada -->
+    <section id="timeline">
+        <div class="container">
+            <div class="timeline-header">
+                <h2>Linha do Tempo Histórica</h2>
+                <p>Principais eventos do regime militar brasileiro em ordem cronológica</p>
+            </div>
+            
+            <div class="timeline-scroll-container">
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-point"></div>
+                        <div class="timeline-year">1964</div>
+                        <div class="timeline-content">
+                            <img src="https://placehold.co/400x300/333333/FFFFFF/png?text=Golpe+de+1964" alt="Golpe Militar de 1964" class="timeline-img">
+                            <h3>Golpe Militar</h3>
+                            <p>Início do regime militar com a deposição do presidente João Goulart.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-point"></div>
+                        <div class="timeline-year">1968</div>
+                        <div class="timeline-content">
+                            <img src="https://placehold.co/400x300/333333/FFFFFF/png?text=AI-5" alt="AI-5" class="timeline-img">
+                            <h3>AI-5</h3>
+                            <p>Decreto do Ato Institucional Nº 5, que marcou o início do período mais repressivo.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-point"></div>
+                        <div class="timeline-year">1969</div>
+                        <div class="timeline-content">
+                            <img src="https://placehold.co/400x300/333333/FFFFFF/png?text=Sequestro+do+Embaixador" alt="Sequestro do Embaixador" class="timeline-img">
+                            <h3>Sequestro do Embaixador</h3>
+                            <p>Grupos de oposição sequestram o embaixador dos EUA, Charles Elbrick.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-point"></div>
+                        <div class="timeline-year">1974</div>
+                        <div class="timeline-content">
+                            <img src="https://placehold.co/400x300/333333/FFFFFF/png?text=Geisel+Presidente" alt="Presidente Geisel" class="timeline-img">
+                            <h3>Geisel assume</h3>
+                            <p>Ernesto Geisel assume a presidência e inicia processo de abertura política.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-point"></div>
+                        <div class="timeline-year">1979</div>
+                        <div class="timeline-content">
+                            <img src="https://placehold.co/400x300/333333/FFFFFF/png?text=Lei+da+Anistia" alt="Lei da Anistia" class="timeline-img">
+                            <h3>Lei da Anistia</h3>
+                            <p>Promulgada a Lei da Anistia, permitindo o retorno de exilados políticos ao Brasil.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-point"></div>
+                        <div class="timeline-year">1984</div>
+                        <div class="timeline-content">
+                            <img src="https://placehold.co/400x300/333333/FFFFFF/png?text=Diretas+Já" alt="Diretas Já" class="timeline-img">
+                            <h3>Diretas Já</h3>
+                            <p>Movimento civil de massa que pedia eleições diretas para presidente.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-point"></div>
+                        <div class="timeline-year">1985</div>
+                        <div class="timeline-content">
+                            <img src="https://placehold.co/400x300/333333/FFFFFF/png?text=Tancredo+Neves" alt="Tancredo Neves" class="timeline-img">
+                            <h3>Fim do Regime</h3>
+                            <p>Tancredo Neves é eleito presidente, marcando o fim do regime militar.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Personagens Importantes -->
+    <section id="personagens">
+        <div class="container">
+            <h2>Personagens Importantes</h2>
+            <p>Figuras-chave do período militar no Brasil</p>
+            
+            <div class="personagens-grid">
+                <div class="personagem-card">
+                    <img src="https://placehold.co/400x500/333333/FFFFFF/png?text=Presidente+Castelo+Branco" alt="Castelo Branco" class="personagem-img">
+                    <div class="personagem-info">
+                        <h3>Castelo Branco</h3>
+                        <p>Primeiro presidente do regime militar (1964-1967).</p>
+                    </div>
+                </div>
+                
+                <div class="personagem-card">
+                    <img src="https://placehold.co/400x500/333333/FFFFFF/png?text=Presidente+Emílio+Médici" alt="Emílio Médici" class="personagem-img">
+                    <div class="personagem-info">
+                        <h3>Emílio Médici</h3>
+                        <p>Presidente durante o período do "Milagre Econômico" e maior repressão (1969-1974).</p>
+                    </div>
+                </div>
+                
+                <div class="personagem-card">
+                    <img src="https://placehold.co/400x500/333333/FFFFFF/png?text=Carlos+Lacerda" alt="Carlos Lacerda" class="personagem-img">
+                    <div class="personagem-info">
+                        <h3>Carlos Lacerda</h3>
+                        <p>Jornalista e político, inicialmente apoiador e depois opositor do regime.</p>
+                    </div>
+                </div>
+                
+                <div class="personagem-card">
+                    <img src="https://placehold.co/400x500/333333/FFFFFF/png?text=Chico+Buarque" alt="Chico Buarque" class="personagem-img">
+                    <div class="personagem-info">
+                        <h3>Chico Buarque</h3>
+                        <p>Cantor e compositor que enfrentou a censura e se tornou símbolo de resistência cultural.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recursos Extras -->
+    <section id="recursos">
+        <div class="container">
+            <h2>Recursos Extras</h2>
+            <p>Materiais complementares para aprofundar o conhecimento</p>
+            
+            <div class="recursos-tabs">
+                <button class="tab-btn active" data-tab="galeria">Galeria</button>
+                <button class="tab-btn" data-tab="videos">Vídeos</button>
+                <button class="tab-btn" data-tab="documentos">Documentos</button>
+            </div>
+            
+            <div id="galeria" class="tab-content active">
+                <div class="galeria-grid">
+                    <div class="galeria-item">
+                        <img src="https://placehold.co/400x300/333333/FFFFFF/png?text=Manifestações" alt="Manifestações contra a ditadura">
+                    </div>
+                    <div class="galeria-item">
+                        <img src="https://placehold.co/400x300/333333/FFFFFF/png?text=Censura" alt="Jornais censurados">
+                    </div>
+                    <div class="galeria-item">
+                        <img src="https://placehold.co/400x300/333333/FFFFFF/png?text=Propaganda" alt="Propaganda do governo militar">
+                    </div>
+                    <div class="galeria-item">
+                        <img src="https://placehold.co/400x300/333333/FFFFFF/png?text=Presos+Políticos" alt="Presos políticos">
+                    </div>
+                    <div class="galeria-item">
+                        <img src="https://placehold.co/400x300/333333/FFFFFF/png?text=Arte+de+Resistência" alt="Arte de resistência">
+                    </div>
+                    <div class="galeria-item">
+                        <img src="https://placehold.co/400x300/333333/FFFFFF/png?text=Eleições+Indiretas" alt="Eleições indiretas">
+                    </div>
+                </div>
+            </div>
+            
+            <div id="videos" class="tab-content">
+                <div class="video-grid">
+                    <div class="video-item">
+                        <iframe src="https://www.youtube.com/embed/sample1" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-item">
+                        <iframe src="https://www.youtube.com/embed/sample2" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-item">
+                        <iframe src="https://www.youtube.com/embed/sample3" frameborder="0" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="documentos" class="tab-content">
+                <p>Documentos históricos e jornais da época:</p>
+                <ul>
+                    <li><a href="#">Ato Institucional Nº 5 - Texto Integral</a></li>
+                    <li><a href="#">Manchetes de Jornais do Período</a></li>
+                    <li><a href="#">Documentos da CIA sobre o Golpe de 1964</a></li>
+                    <li><a href="#">Relatórios da Comissão Nacional da Verdade</a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato e Créditos -->
+    <section id="contato">
+        <div class="container">
+            <h2>Contato e Créditos</h2>
+            <p>Fontes de pesquisa e informações para contato</p>
+            
+            <div class="creditos-lista">
+                <h3>Fontes de Pesquisa</h3>
+                <ul>
+                    <li>Arquivo Nacional - Brasil</li>
+                    <li>Centro de Pesquisa e Documentação de História Contemporânea do Brasil (CPDOC)</li>
+                    <li>Comissão Nacional da Verdade</li>
+                    <li>Jornais históricos digitalizados</li>
+                    <li>Acervo digital de bibliotecas universitárias</li>
+                </ul>
+                
+                <h3>Autoria</h3>
+                <p>Site desenvolvido para fins educacionais por [Seu Nome].</p>
+                
+                <h3>Contato</h3>
+                <p>Email: contato@ditaduramilitar.com.br</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal para detalhes -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script>
+        // Menu mobile
+        document.querySelector('.hamburger').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+        
+        // Abas de recursos
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const tabId = btn.getAttribute('data-tab');
+                
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                btn.classList.add('active');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Interatividade da linha do tempo
+        const timelinePoints = document.querySelectorAll('.timeline-point');
+        
+        timelinePoints.forEach(point => {
+            point.addEventListener('click', () => {
+                const timelineItem = point.parentElement;
+                
+                // Fecha todos os itens
+                document.querySelectorAll('.timeline-item').forEach(item => {
+                    if (item !== timelineItem) {
+                        item.classList.remove('active');
+                    }
+                });
+                
+                // Abre/fecha o item clicado
+                timelineItem.classList.toggle('active');
+            });
+        });
+        
+        // Fechar linha do tempo ao clicar fora
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.timeline-item')) {
+                document.querySelectorAll('.timeline-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+            }
+        });
+        
+        // Modal de detalhes
+        const modal = document.getElementById('modal');
+        const closeBtn = document.querySelector('.close-btn');
+        const modalBody = document.getElementById('modal-body');
+        const personagemCards = document.querySelectorAll('.personagem-card');
+        
+        function openModal(content) {
+            modalBody.innerHTML = content;
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        closeBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Conteúdo dos modais (exemplo)
+        personagemCards.forEach((card, index) => {
+            card.addEventListener('click', () => {
+                const titles = [
+                    "Castelo Branco", 
+                    "Emílio Médici", 
+                    "Carlos Lacerda", 
+                    "Chico Buarque"
+                ];
+                
+                const contents = [
+                    `<h2>Castelo Branco</h2>
+                    <p>Humberto de Alencar Castelo Branco (1897-1967) foi o primeiro presidente do regime militar brasileiro, governando de 1964 a 1967.</p>
+                    <p>Castelo Branco era um militar de carreira que participou da Segunda Guerra Mundial junto com a Força Expedicionária Brasileira (FEB).</p>`,
+                    
+                    `<h2>Emílio Médici</h2>
+                    <p>Emílio Garrastazu Médici (1905-1985) foi presidente do Brasil entre 1969 e 1974, período conhecido como os "anos de chumbo" da ditadura militar.</p>`
+                ];
+                
+                openModal(contents[index] || `<h2>${titles[index]}</h2><p>Biografia detalhada em desenvolvimento.</p>`);
+            });
+        });
+        
+        // Rolagem suave para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                if (this.getAttribute('href') !== '#') {
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        window.scrollTo({
+                            top: target.offsetTop - 70,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Fechar menu mobile se aberto
+                        document.querySelector('.nav-links').classList.remove('active');
+                    }
+                }
+            });
+        });
+        
+        // Funcionalidade de pesquisa
+        const searchInput = document.querySelector('.search-input');
+        const searchResults = document.querySelector('.search-results');
+        
+        // Dados de exemplo para a pesquisa
+        const searchData = [
+            { title: "Golpe Militar de 1964", category: "Evento", content: "O Golpe Militar de 1964 derrubou o presidente João Goulart.", link: "#timeline" },
+            { title: "AI-5", category: "Evento", content: "Ato Institucional Nº 5 foi o mais repressivo do regime.", link: "#timeline" },
+            { title: "Castelo Branco", category: "Personagem", content: "Primeiro presidente do regime militar.", link: "#personagens" },
+            { title: "Chico Buarque", category: "Personagem", content: "Cantor e compositor que resistiu à censura.", link: "#personagens" },
+            { title: "Diretas Já", category: "Evento", content: "Movimento pelas eleições diretas para presidente.", link: "#timeline" },
+            { title: "Emílio Médici", category: "Personagem", content: "Presidente durante os 'anos de chumbo'.", link: "#personagens" }
+        ];
+        
+        searchInput.addEventListener('input', () => {
+            const query = searchInput.value.toLowerCase();
+            
+            if (query.length < 2) {
+                searchResults.classList.remove('active');
+                return;
+            }
+            
+            const filteredResults = searchData.filter(item => 
+                item.title.toLowerCase().includes(query) || 
+                item.content.toLowerCase().includes(query)
+            );
+            
+            displaySearchResults(filteredResults);
+        });
+        
+        function displaySearchResults(results) {
+            if (results.length === 0) {
+                searchResults.innerHTML = '<div class="search-result-item"><p>Nenhum resultado encontrado.</p></div>';
+            } else {
+                searchResults.innerHTML = results.map(result => `
+                    <div class="search-result-item" data-link="${result.link}">
+                        <h4>${result.title}</h4>
+                        <p>${result.content}</p>
+                        <small>Categoria: ${result.category}</small>
+                    </div>
+                `).join('');
+            }
+            
+            searchResults.classList.add('active');
+            
+            // Adicionar evento de clique aos resultados
+            document.querySelectorAll('.search-result-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const link = item.getAttribute('data-link');
+                    window.location.href = link;
+                    searchResults.classList.remove('active');
+                    searchInput.value = '';
+                });
+            });
+        }
+        
+        // Fechar resultados ao clicar fora
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.search-container')) {
+                searchResults.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
